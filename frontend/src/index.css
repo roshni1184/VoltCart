@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================
+   Global Styles
+=========================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans bg-slate-50 text-primary antialiased;
+}
+
+::selection {
+  @apply bg-accent/30 text-primary;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-accent rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent-600;
+}
+
+/* Focus */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+}
+
+/* ===========================
+   Components
+=========================== */
+
+@layer components {
+
+  /* Container */
+
+  .container-x {
+    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Buttons */
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-300 whitespace-nowrap;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-primary px-7 py-3 hover:bg-accent-600 hover:scale-105;
+    box-shadow: 0 10px 25px rgba(212,175,55,.25);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 16px 35px rgba(212,175,55,.35);
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-accent text-accent px-7 py-3 hover:bg-accent hover:text-primary;
+  }
+
+  .btn-dark {
+    @apply btn bg-primary text-white px-7 py-3 hover:bg-primary-800 hover:scale-105;
+  }
+
+  .btn-ghost {
+    @apply btn border border-primary/20 bg-white text-primary px-7 py-3 hover:border-accent hover:text-accent;
+  }
+
+  /* Layout */
+
+  .section-pad {
+    @apply py-20 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-accent;
+  }
+
+  .stitch-divider {
+    @apply h-px w-full text-primary/15 bg-stitch bg-[length:16px_1px];
+  }
+
+  /* Cards */
+
+  .card {
+    @apply rounded-2xl bg-white border border-primary/10 transition-all duration-300;
+    box-shadow: 0 4px 12px rgba(15,23,42,.08);
+  }
+
+  .card:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 20px 40px rgba(15,23,42,.15);
+  }
+
+  .product-card {
+    @apply overflow-hidden rounded-3xl bg-white border border-primary/10 transition-all duration-300;
+    box-shadow: 0 4px 12px rgba(15,23,42,.08);
+  }
+
+  .product-card:hover {
+    @apply -translate-y-2;
+    box-shadow: 0 20px 40px rgba(15,23,42,.15);
+  }
+
+  /* Tag */
+
+  .tag-pill {
+    @apply inline-flex items-center rounded-full border border-primary/10 bg-white px-4 py-2 text-sm font-medium text-neutral transition-all duration-300 hover:border-accent hover:text-accent;
+  }
+
+  /* Form */
+
+  .label {
+    @apply mb-2 block text-sm font-semibold text-primary;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-primary/15 bg-white px-4 py-3 text-sm text-primary transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none;
+  }
+
+  .input::placeholder {
+    color: #64748B;
+  }
+
+  /* Typography */
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-extrabold text-primary;
+  }
+
+  .section-subtitle {
+    @apply mt-4 text-lg leading-8 text-neutral;
+  }
+
+  /* Badge */
+
+  .badge {
+    @apply inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary;
+  }
+
+  /* Navbar */
+
+  .navbar-glass {
+    @apply bg-white/80 backdrop-blur-xl border-b border-primary/10;
+    box-shadow: 0 4px 20px rgba(15,23,42,.08);
+  }
+
+  /* Footer */
+
+  .footer-dark {
+    @apply bg-primary text-white;
+  }
+}
+
+/* ===========================
+   Utilities
+=========================== */
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===========================
+   Animations
+=========================== */
+
+.fade-up {
+  animation: fadeUp .8s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zoom {
+  animation: zoom .5s ease;
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(.95);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
